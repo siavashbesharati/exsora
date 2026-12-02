@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16-alpine
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: commerce
+      POSTGRES_PASSWORD: commerce
+      POSTGRES_DB: iranexpedia_commerce
+    volumes:
+      - commerce_pg:/var/lib/postgresql/data
+
+volumes:
+  commerce_pg:

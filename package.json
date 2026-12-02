@@ -1,0 +1,42 @@
+{
+  "name": "exsora-commerce",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3100",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "db:push": "drizzle-kit push",
+    "db:check": "node scripts/check-database.mjs",
+    "db:sync-password": "node scripts/sync-pg-password.mjs",
+    "db:studio": "drizzle-kit studio",
+    "test:zibal": "node scripts/zibal-sandbox-check.mjs",
+    "test:boxapi-webhook": "node scripts/boxapi-webhook-tests.mjs"
+  },
+  "dependencies": {
+    "@xyflow/react": "^13.0.3",
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.44.7",
+    "nanoid": "^5.1.6",
+    "next": "16.4.6",
+    "postgres": "^3.4.7",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "drizzle-kit": "^0.31.6",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.20.6",
+    "typescript": "^5"
+  }
+}
