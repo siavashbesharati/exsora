@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { LoadingButton } from "@/components/ui/LoadingButton";
+import { SmsOtpInput } from "@/components/ui/SmsOtpInput";
 import { advanceStep } from "@/lib/onboarding/client";
 
 export function PhoneOtpForm() {
@@ -104,13 +105,10 @@ export function PhoneOtpForm() {
               </button>
             </div>
           ) : null}
-          <input
+          <SmsOtpInput
             value={code}
-            onChange={(e) => setCode(e.target.value)}
-            placeholder="کد ۶ رقمی"
-            maxLength={6}
+            onChange={setCode}
             className="w-full rounded-xl border border-zinc-300 px-4 py-3 text-sm tracking-widest"
-            dir="ltr"
           />
           <LoadingButton
             loading={loading}

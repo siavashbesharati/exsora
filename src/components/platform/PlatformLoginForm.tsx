@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { SmsOtpInput } from "@/components/ui/SmsOtpInput";
 
 export function PlatformLoginForm() {
   const router = useRouter();
@@ -84,12 +85,10 @@ export function PlatformLoginForm() {
               dev OTP: {devOtp}
             </p>
           ) : null}
-          <input
+          <SmsOtpInput
             value={code}
-            onChange={(e) => setCode(e.target.value)}
-            placeholder="کد ۶ رقمی"
             className="w-full rounded-xl border border-zinc-300 px-4 py-3 text-sm tracking-widest"
-            dir="ltr"
+            onChange={setCode}
           />
           <button
             type="button"

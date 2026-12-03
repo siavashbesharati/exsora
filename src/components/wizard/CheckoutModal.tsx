@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Spinner } from "@/components/ui/Loading";
 import { LoadingButton } from "@/components/ui/LoadingButton";
+import { SmsOtpInput } from "@/components/ui/SmsOtpInput";
 import { formatToman } from "@/lib/format/money";
 
 type ProductPick = {
@@ -189,12 +190,10 @@ export function CheckoutModal({
                 حالت توسعه: <span dir="ltr" className="font-bold">{devOtp}</span>
               </p>
             ) : null}
-            <input
+            <SmsOtpInput
               className="mt-4 w-full rounded-xl border border-zinc-300 px-4 py-3 text-sm tracking-widest"
-              dir="ltr"
-              maxLength={6}
               value={code}
-              onChange={(e) => setCode(e.target.value)}
+              onChange={setCode}
             />
             {error ? <p className="mt-2 text-sm text-red-600">{error}</p> : null}
             <LoadingButton
