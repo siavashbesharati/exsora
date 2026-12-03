@@ -878,7 +878,7 @@ footer .cp{border-top:1px solid var(--line);padding-top:20px;display:flex;justif
   if(!toast)return;
   tTitle.textContent=title;
   tSub.textContent='چند لحظه پیش';
-  if(tLabel)tLabel.textContent=live?'خرید تأییدشده':'خرید تایید شده';
+  if(tLabel)tLabel.textContent=live?' رویداد تازه':'رویداد تازه';
   toast.classList.add('show');
   track('toast_shown',live?'live':'demo');
   setTimeout(function(){toast.classList.remove('show');},6000);
