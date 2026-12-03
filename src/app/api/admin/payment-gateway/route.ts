@@ -7,6 +7,7 @@ import {
 import { db } from "@/db";
 import { tenantPaymentSettings } from "@/db/schema";
 import { eq } from "drizzle-orm";
+import { isDemoTenant } from "@/lib/demo";
 
 export async function GET() {
   const auth = await getAdminFromRequest();
@@ -32,6 +33,12 @@ const patchSchema = z.object({
 export async function PATCH(req: Request) {
   const auth = await getAdminFromRequest();
   if (isAdminError(auth)) return auth;
+  if (isDemoTenant(auth.tenantId)) {
+    return NextResponse.json(
+      { error: "تنظیم درگاه پرداخت در حساب دمو غیرفعال است" },
+      { status: 403 },
+    );
+  }
 
   const json = await req.json().catch(() => null);
   const parsed = patchSchema.safeParse(json);

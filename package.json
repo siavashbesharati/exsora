@@ -9,6 +9,7 @@
     "lint": "eslint",
     "db:push": "drizzle-kit push",
     "db:check": "node scripts/check-database.mjs",
+    "db:seed-demo": "node scripts/seed-demo.mjs",
     "db:sync-password": "node scripts/sync-pg-password.mjs",
     "db:studio": "drizzle-kit studio",
     "test:zibal": "node scripts/zibal-sandbox-check.mjs",

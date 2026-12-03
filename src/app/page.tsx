@@ -28,6 +28,14 @@ export default function Home() {
       >
         شروع ساخت فروشگاه
       </Link>
+      {process.env.DEMO_MODE_ENABLED === "true" ? (
+        <Link
+          href="/api/demo/login"
+          className="mt-4 inline-flex rounded-full border border-zinc-300 bg-white px-8 py-3 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
+        >
+          ورود به عنوان دمو
+        </Link>
+      ) : null}
       <p className="mt-8 text-xs text-zinc-400">
         هزینه فعال‌سازی: ۶٬۵۰۰٬۰۰۰ تومان
       </p>

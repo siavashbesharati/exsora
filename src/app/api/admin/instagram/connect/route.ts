@@ -4,10 +4,17 @@ import { db } from "@/db";
 import { igOauthStates } from "@/db/schema";
 import { getAdminFromRequest, isAdminError } from "@/lib/admin/api";
 import { boxApiInfo } from "@/lib/boxapi/automation";
+import { isDemoTenant } from "@/lib/demo";
 
 export async function GET() {
   const auth = await getAdminFromRequest();
   if (isAdminError(auth)) return auth;
+  if (isDemoTenant(auth.tenantId)) {
+    return NextResponse.json(
+      { error: "اتصال اینستاگرام در حساب دمو غیرفعال است" },
+      { status: 403 },
+    );
+  }
 
   if (!process.env.BOXAPI_API_KEY?.trim()) {
     return NextResponse.json(

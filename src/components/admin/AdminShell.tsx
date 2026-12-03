@@ -13,10 +13,12 @@ import { DeployVersionBar } from "@/components/DeployVersionBar";
 export function AdminShell({
   displayName,
   slug,
+  isDemo = false,
   children,
 }: {
   displayName: string;
   slug: string;
+  isDemo?: boolean;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -24,6 +26,11 @@ export function AdminShell({
   return (
     <div data-admin-shell className="min-h-dvh bg-zinc-100 pb-5">
       <header className="border-b border-zinc-200 bg-white">
+        {isDemo ? (
+          <div className="bg-amber-100 px-4 py-2 text-center text-xs font-medium text-amber-950">
+            حساب نمایشی است؛ تغییرات شما روی داده‌های نمونه اعمال می‌شود.
+          </div>
+        ) : null}
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
           <div className="flex min-w-0 items-center gap-4">
             <BrandLogo href="/admin" height={36} />

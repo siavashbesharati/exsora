@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getTenantBySlug, isReservedSlug } from "@/lib/tenants/queries";
 import { createStoreCheckout } from "@/lib/store/checkout";
 import { normalizeIrMobile } from "@/lib/sms/smsir";
+import { isDemoTenant } from "@/lib/demo";
 
 const schema = z.object({
   productId: z.string().uuid(),
@@ -24,6 +25,12 @@ export async function POST(
   const tenant = await getTenantBySlug(slug);
   if (!tenant || tenant.status !== "active") {
     return NextResponse.json({ error: "فروشگاه فعال نیست" }, { status: 404 });
+  }
+  if (isDemoTenant(tenant.id)) {
+    return NextResponse.json(
+      { error: "ثبت سفارش در فروشگاه دمو غیرفعال است" },
+      { status: 403 },
+    );
   }
 
   const json = await req.json().catch(() => null);

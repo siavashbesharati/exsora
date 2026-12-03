@@ -130,6 +130,10 @@ cd path\to\AI-Powered-Commerce-Platform
 **Live:** `app.exsora.ir` → nginx → PM2 `iranexpedia-commerce` on port **3015**.  
 `exsora.ir` → marketing landing (`/var/www/exsora-soon`, publish with `.\deploy\publish-exsora-landing.ps1`). The landing publisher uses a separate checkout at `/var/www/exsora-landing-source` so it does not depend on or modify the `iranexpedia.ir` commerce monorepo checkout. The first publish clones `https://github.com/siavashbesharati/exsora.git`; for a private repository, configure a read-only GitHub deploy key and pass the SSH clone URL with `-RepositoryUrl`. The commerce app deploy does not publish the landing.
 
+### Interactive demo account
+
+After deploying the app, seed isolated sample data once with `npm run db:seed-demo` and set `DEMO_MODE_ENABLED=true` in the app environment before building/restarting. The root page then shows **ورود به عنوان دمو**, which signs visitors into the shared sample shop at `/demo`. Visitors can edit its sample data; payment checkout and Instagram connection are disabled for the demo tenant.
+
 After `git pull`, `.\deploy\deploy.ps1` runs **`vps-apply-nginx-exsora.sh`** on **exsora.ir** only. **`iranexpedia.ir`** is restored via **`../BLOG/deploy.ps1`** — see `deploy/DOMAINS.md`.
 
 ## Nginx (example)
