@@ -22,9 +22,7 @@ $SshBaseArgs = @(
   "-o", "ServerAliveCountMax=120"
 )
 
-$AppSubdir = "AI-Powered-Commerce-Platform"
-$GitRoot = "/var/www/iranexpedia-commerce/repo"
-$RepoConf = "$GitRoot/$AppSubdir/deploy/nginx-exsora.ir.conf"
+$RepoConf = "/var/www/exsora-landing-source/deploy/nginx-exsora.ir.conf"
 Write-Host "Applying nginx from VPS git copy (preferred) ..."
 $remote = (ConvertTo-UnixLf @"
 set -e

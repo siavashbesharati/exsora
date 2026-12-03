@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Pull monorepo (optional) and publish landing.html + deploy/exsora-soon assets
+# Pull the Exsora checkout (optional) and publish landing.html + assets
 set -euo pipefail
 
-GIT_ROOT="${GIT_ROOT:-/var/www/iranexpedia-commerce/repo}"
-APP_SUBDIR="${APP_SUBDIR:-AI-Powered-Commerce-Platform}"
+GIT_ROOT="${GIT_ROOT:-/var/www/exsora-landing-source}"
+APP_SUBDIR="${APP_SUBDIR:-.}"
 BRANCH="${BRANCH:-main}"
 LANDING_SRC="${LANDING_SRC:-$GIT_ROOT/$APP_SUBDIR/deploy/exsora-soon}"
 LANDING_HTML_SRC="${LANDING_HTML_SRC:-$GIT_ROOT/$APP_SUBDIR/landing.html}"
@@ -17,7 +17,7 @@ fi
 
 if [[ "${SKIP_GIT_PULL:-}" != "1" ]]; then
   if [[ ! -d "$GIT_ROOT/.git" ]]; then
-    echo "[landing] No git at $GIT_ROOT — run .\\deploy\\deploy.ps1 -InitGit" >&2
+    echo "[landing] No git checkout at $GIT_ROOT" >&2
     exit 1
   fi
   cd "$GIT_ROOT"

@@ -128,7 +128,7 @@ cd path\to\AI-Powered-Commerce-Platform
 **Do not** run `-Bootstrap` on routine deploys — it rotates `DATABASE_URL`.
 
 **Live:** `app.exsora.ir` → nginx → PM2 `iranexpedia-commerce` on port **3015**.  
-`exsora.ir` → marketing landing (`/var/www/exsora-soon`, publish with `.\deploy\publish-exsora-landing.ps1`).
+`exsora.ir` → marketing landing (`/var/www/exsora-soon`, publish with `.\deploy\publish-exsora-landing.ps1`). The landing publisher uses a separate checkout at `/var/www/exsora-landing-source` so it does not depend on or modify the `iranexpedia.ir` commerce monorepo checkout. The first publish clones `https://github.com/siavashbesharati/exsora.git`; for a private repository, configure a read-only GitHub deploy key and pass the SSH clone URL with `-RepositoryUrl`. The commerce app deploy does not publish the landing.
 
 After `git pull`, `.\deploy\deploy.ps1` runs **`vps-apply-nginx-exsora.sh`** on **exsora.ir** only. **`iranexpedia.ir`** is restored via **`../BLOG/deploy.ps1`** — see `deploy/DOMAINS.md`.
 

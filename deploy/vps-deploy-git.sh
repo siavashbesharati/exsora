@@ -29,12 +29,7 @@ git pull --ff-only origin "$BRANCH"
 echo "[deploy] remote-install (npm ci, db:push, build, pm2)..."
 SKIP_GIT=1 APP_ROOT="$APP_ROOT" APP_PORT="$APP_PORT" bash "$APP_ROOT/deploy/remote-install.sh"
 
-landing_sh="$APP_ROOT/deploy/vps-deploy-exsora-landing.sh"
-if [[ -f "$landing_sh" ]]; then
-  echo "[deploy] exsora.ir landing sync..."
-  GIT_ROOT="$GIT_ROOT" APP_SUBDIR="$APP_SUBDIR" BRANCH="$BRANCH" APP_PORT="$APP_PORT" SKIP_GIT_PULL=1 \
-    bash "$landing_sh"
-fi
+echo "[deploy] exsora.ir landing uses its dedicated checkout; publish it separately with publish-exsora-landing.ps1"
 
 nginx_sh="$APP_ROOT/deploy/vps-apply-nginx-exsora.sh"
 if [[ -f "$nginx_sh" ]]; then

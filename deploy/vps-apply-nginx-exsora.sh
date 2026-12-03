@@ -2,7 +2,7 @@
 # Install deploy/nginx-exsora.ir.conf and reload nginx (sitemap, blog, platform on exsora.ir).
 set -eu
 
-APP_ROOT="${APP_ROOT:-/var/www/iranexpedia-commerce/repo/AI-Powered-Commerce-Platform}"
+APP_ROOT="${APP_ROOT:-/var/www/exsora-landing-source}"
 SRC="${NGINX_EXSORA_SRC:-$APP_ROOT/deploy/nginx-exsora.ir.conf}"
 DST="${NGINX_EXSORA_DST:-/etc/nginx/sites-available/exsora.ir.ssl.conf}"
 

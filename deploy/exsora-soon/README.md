@@ -28,8 +28,15 @@ git push origin main
 .\deploy\publish-exsora-landing.ps1
 ```
 
-Remote: `deploy/vps-deploy-exsora-landing.sh` pulls the monorepo and copies files to `/var/www/exsora-soon`.  
-Full app deploy (`.\deploy\deploy.ps1`) also syncs the landing when that script exists on the server.
+The publisher maintains a dedicated checkout at `/var/www/exsora-landing-source` and copies files to `/var/www/exsora-soon`. It does not change the commerce/iranexpedia checkout. The first run clones `https://github.com/siavashbesharati/exsora.git`.
+
+If the repository is private, configure a read-only GitHub deploy key on the VPS and pass its SSH URL, for example:
+
+```powershell
+.\deploy\publish-exsora-landing.ps1 -RepositoryUrl "git@github.com:siavashbesharati/exsora.git"
+```
+
+The commerce app deploy does not publish the landing; run this publisher separately.
 
 The publish script fingerprints the contents of `assets/` and inserts that version into
 logo and favicon URLs. Nginx can therefore cache those versioned assets for a year

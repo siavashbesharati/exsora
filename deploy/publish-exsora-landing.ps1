@@ -1,13 +1,14 @@
-﻿# exsora.ir landing — VPS git pull + sync (no scp from PC)
+# exsora.ir landing — update its dedicated VPS checkout and publish static files
 #
 #   git push origin main
 #   .\deploy\publish-exsora-landing.ps1
 #
 param(
   [string]$SshHost = "root@iranexpedia.ir",
-  [string]$GitRoot = "/var/www/iranexpedia-commerce/repo",
-  [string]$AppSubdir = "AI-Powered-Commerce-Platform",
+  [string]$GitRoot = "/var/www/exsora-landing-source",
+  [string]$AppSubdir = ".",
   [string]$Branch = "main",
+  [string]$RepositoryUrl = "https://github.com/siavashbesharati/exsora.git",
   [string]$RemoteDir = "/var/www/exsora-soon"
 )
 
@@ -40,19 +41,26 @@ Push-Location $root
 try {
   $unpushed = git rev-list --count "origin/$Branch..HEAD" 2>$null
   if ($LASTEXITCODE -eq 0 -and [int]$unpushed -gt 0) {
-    Write-Warning "$unpushed commit(s) not pushed — run git push origin $Branch first."
+    Write-Warning "$unpushed commit(s) not pushed - run git push origin $Branch first."
   }
 } finally {
   Pop-Location
 }
 
-Write-Host "Landing: git pull on VPS (${SshHost}) → ${RemoteDir} ..."
+Write-Host "Landing: git pull on VPS (${SshHost}) -> ${RemoteDir} ..."
 
 $run = @"
 set -eu
 unset GIT_SSH_COMMAND
-if [ ! -d '$GitRoot/.git' ]; then
-  echo 'No git at $GitRoot — run: .\\deploy\\deploy.ps1 -InitGit'
+if [ ! -e '$GitRoot' ]; then
+  mkdir -p "`$(dirname '$GitRoot')"
+  git clone --branch '$Branch' --single-branch '$RepositoryUrl' '$GitRoot'
+elif [ ! -d '$GitRoot/.git' ]; then
+  echo 'Refusing to use ${GitRoot}: it exists but is not a git checkout' >&2
+  exit 1
+fi
+if [ "`$(git -C '$GitRoot' remote get-url origin)" != '$RepositoryUrl' ]; then
+  echo 'Refusing to update ${GitRoot}: origin does not match $RepositoryUrl' >&2
   exit 1
 fi
 cd '$GitRoot'
