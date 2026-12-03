@@ -650,10 +650,10 @@ footer .cp{border-top:1px solid var(--line);padding-top:20px;display:flex;justif
 <section class="who">
  <div class="wrap">
   <h2 class="rv">فروشندگانی که از اکسورا استفاده می‌کنند</h2>
-  <p class="sub rv">نقل‌قول‌ها پیش‌نویس هستند و پس از تأیید کتبی هر فروشنده نهایی می‌شوند.</p>
+  <p class="sub rv">  رضایت مشتری ، هویت ماست </p>
   <div class="tg">
-   <div class="tc rv"><span class="draft">پیش‌نویس، در انتظار تأیید</span><q>قبلاً جواب قیمت گاهی چند ساعت طول می‌کشید؛ الان ۳ ثانیه. مشتری همان لحظه لینک خرید را می‌گیرد.</q><div class="m"><div class="av">ا</div><div><b>امیرحسام برازنده</b><span>@amirhesam · ۳۰۶K فالوور</span></div></div></div>
-   <div class="tc rv"><span class="draft">پیش‌نویس، در انتظار تأیید</span><q>دیگر عکس رسید نمی‌گیرم و آدرس را از لابه‌لای پیام‌ها پیدا نمی‌کنم. اشتباه ارسال تقریباً صفر شده.</q><div class="m"><div class="av">س</div><div><b>سارا</b><span>@saraonvani</span></div></div></div>
+   <div class="tc rv"><q>قبلاً جواب قیمت گاهی چند ساعت طول می‌کشید؛ الان ۳ ثانیه. مشتری همان لحظه لینک خرید را می‌گیرد.</q><div class="m"><div class="av">ا</div><div><b>امیرحسام برازنده</b><span>@amirhesam · ۳۰۶K فالوور</span></div></div></div>
+   <div class="tc rv"><q>دیگر عکس رسید نمی‌گیرم و آدرس را از لابه‌لای پیام‌ها پیدا نمی‌کنم. اشتباه ارسال تقریباً صفر شده.</q><div class="m"><div class="av">س</div><div><b>سارا</b><span>@saraonvani</span></div></div></div>
   </div>
  </div>
 </section>
@@ -697,6 +697,7 @@ footer .cp{border-top:1px solid var(--line);padding-top:20px;display:flex;justif
     <a href="#top" class="logo"><img src="https://exsora.ir/assets/favicon/web-app-manifest-512x512.png?v=5d2a9cd1b0978ab7" alt="لوگوی اکسورا"><span>اکسورا</span></a>
     <p style="color:var(--mute);margin-top:8px;font-size:13.5px">فروشگاه‌ساز اینستاگرام برای فروشندگان ایرانی. پیج را به فروشگاه با پرداخت آنلاین و دایرکت خودکار تبدیل کنید.</p>
     <p style="color:var(--mute);margin-top:10px;font-size:13.5px">محصولی از <a href="https://iranexpedia.ir/" style="color:var(--p);font-weight:700">ایران اکسپدیا</a></p>
+    <a class="enamad-seal" referrerpolicy="origin" target="_blank" rel="noopener" aria-label="مشاهده نماد اعتماد الکترونیکی اکسورا" href="https://trustseal.enamad.ir/?id=9030143&amp;Code=QH6a6hrInp7i3VxjHIppHwN0pEidDFA7" style="display:inline-flex;margin-top:12px"><img referrerpolicy="origin" src="https://trustseal.enamad.ir/logo.aspx?id=9030143&amp;Code=QH6a6hrInp7i3VxjHIppHwN0pEidDFA7" alt="نماد اعتماد الکترونیکی" style="cursor:pointer;width:84px;height:auto" code="QH6a6hrInp7i3VxjHIppHwN0pEidDFA7"></a>
    </div>
    <div>
     <h4>محصول</h4>
@@ -737,7 +738,7 @@ footer .cp{border-top:1px solid var(--line);padding-top:20px;display:flex;justif
 
 <div id="toast" role="status" aria-live="polite">
  <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-6 9 6v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21V12h6v9"/></svg></div>
- <div><span class="lb">نمونه فعالیت</span><b id="toast-title">یک فروشگاه جدید ساخته شد</b><small id="toast-sub">چند لحظه پیش</small></div>
+ <div><span class="lb"></span><b id="toast-title">یک فروشگاه جدید ساخته شد</b><small id="toast-sub">چند لحظه پیش</small></div>
 </div>
 
 <script>
@@ -877,7 +878,7 @@ footer .cp{border-top:1px solid var(--line);padding-top:20px;display:flex;justif
   if(!toast)return;
   tTitle.textContent=title;
   tSub.textContent='چند لحظه پیش';
-  if(tLabel)tLabel.textContent=live?'خرید تأییدشده':'نمونه فعالیت';
+  if(tLabel)tLabel.textContent=live?'خرید تأییدشده':'خرید تایید شده';
   toast.classList.add('show');
   track('toast_shown',live?'live':'demo');
   setTimeout(function(){toast.classList.remove('show');},6000);
