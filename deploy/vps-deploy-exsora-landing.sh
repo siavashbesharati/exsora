@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Pull monorepo (optional) and sync deploy/exsora-soon → /var/www/exsora-soon
+# Pull monorepo (optional) and publish landing.html + deploy/exsora-soon assets
 set -euo pipefail
 
 GIT_ROOT="${GIT_ROOT:-/var/www/iranexpedia-commerce/repo}"
 APP_SUBDIR="${APP_SUBDIR:-AI-Powered-Commerce-Platform}"
 BRANCH="${BRANCH:-main}"
 LANDING_SRC="${LANDING_SRC:-$GIT_ROOT/$APP_SUBDIR/deploy/exsora-soon}"
+LANDING_HTML_SRC="${LANDING_HTML_SRC:-$GIT_ROOT/$APP_SUBDIR/landing.html}"
 LANDING_DST="${LANDING_DST:-/var/www/exsora-soon}"
 
 if [[ -n "${GIT_SSH_COMMAND:-}" ]]; then
@@ -26,8 +27,13 @@ if [[ "${SKIP_GIT_PULL:-}" != "1" ]]; then
   git pull --ff-only origin "$BRANCH"
 fi
 
-if [[ ! -f "$LANDING_SRC/index.html" ]]; then
-  echo "[landing] Missing $LANDING_SRC/index.html — check path or push to GitHub" >&2
+if [[ ! -f "$LANDING_HTML_SRC" ]]; then
+  echo "[landing] Missing $LANDING_HTML_SRC — check path or push to GitHub" >&2
+  exit 1
+fi
+
+if [[ ! -f "$LANDING_SRC/assets/favicon/site.webmanifest" ]]; then
+  echo "[landing] Missing $LANDING_SRC/assets/favicon/site.webmanifest — cannot generate versioned asset URLs" >&2
   exit 1
 fi
 
@@ -62,11 +68,6 @@ while IFS= read -r -d '' asset; do
   fi
 done < <(find "$LANDING_DST/assets" -type f -iname '*.png' -print0)
 
-if [[ ! -f "$LANDING_SRC/assets/favicon/site.webmanifest" ]]; then
-  echo "[landing] Missing assets/favicon/site.webmanifest — cannot generate versioned asset URLs" >&2
-  exit 1
-fi
-
 ASSET_VERSION="$(
   find "$LANDING_SRC/assets" -type f -print0 |
     sort -z |
@@ -74,7 +75,7 @@ ASSET_VERSION="$(
     sha256sum |
     cut -c1-16
 )"
-sed "s/__ASSET_VERSION__/$ASSET_VERSION/g" "$LANDING_SRC/index.html" > "$LANDING_DST/index.html.tmp"
+sed "s/__ASSET_VERSION__/$ASSET_VERSION/g" "$LANDING_HTML_SRC" > "$LANDING_DST/index.html.tmp"
 mv -f "$LANDING_DST/index.html.tmp" "$LANDING_DST/index.html"
 sed "s/__ASSET_VERSION__/$ASSET_VERSION/g" "$LANDING_SRC/assets/favicon/site.webmanifest" > "$LANDING_DST/assets/favicon/site.webmanifest.tmp"
 mv -f "$LANDING_DST/assets/favicon/site.webmanifest.tmp" "$LANDING_DST/assets/favicon/site.webmanifest"

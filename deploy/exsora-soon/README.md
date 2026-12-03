@@ -2,6 +2,9 @@
 
 Static RTL site served from `/var/www/exsora-soon` on the VPS.
 
+The homepage source is the repository-root `landing.html`. The files in this
+directory provide the static assets and verification files published alongside it.
+
 ## Sections
 
 - Hero + CTA → `https://app.exsora.ir/start`
@@ -11,9 +14,12 @@ Static RTL site served from `/var/www/exsora-soon` on the VPS.
 
 Keep `google*.html` verification files in this folder (served at `https://exsora.ir/…`). Do not delete after verification.
 
-## Edit contact details
+## Edit the landing page
 
-Update phone, email, and address in `index.html` (search for `info@exsora.ir` and `تهران`).
+Update the root `landing.html`; `deploy/publish-exsora-landing.ps1` publishes it as
+`/var/www/exsora-soon/index.html`.
+
+Contact details are in `landing.html` (search for `info@exsora.ir` and `تهران`).
 
 ## Publish (git pull on VPS — not scp)
 
