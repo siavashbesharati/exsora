@@ -31,5 +31,7 @@ export async function GET(req: Request) {
 
   await setUserSession({ userId: user.id, tenantId: tenant.id });
 
-  return NextResponse.redirect(new URL("/admin", req.url));
+  return NextResponse.redirect(
+    new URL("/admin", process.env.APP_URL ?? req.url),
+  );
 }
