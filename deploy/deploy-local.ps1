@@ -67,7 +67,8 @@ try {
   Write-Host "  npm ci..."
   npm ci --include=dev
   Write-Host "  npm run build..."
-  NODE_ENV=production npm run build
+  $env:NODE_ENV = "production"
+  npm run build
 } finally {
   Pop-Location
 }
