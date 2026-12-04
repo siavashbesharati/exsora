@@ -99,9 +99,7 @@ if ($InitGit) {
   Write-Host "=== One-time VPS git setup ==="
   $linkScript = Join-Path $PSScriptRoot "vps-link-git.sh"
   Send-ShScript $linkScript "${GitRoot}/deploy/vps-link-git.sh" "vps-link-git.sh"
-  $link = @"
-GIT_ROOT='$GitRoot' APP_SUBDIR='$AppSubdir' REPO_URL='$RepoUrl' BRANCH='$Branch' bash '$GitRoot/deploy/vps-link-git.sh'
-"@
+  $link = "GIT_ROOT='$GitRoot' APP_SUBDIR='$AppSubdir' REPO_URL='$RepoUrl' BRANCH='$Branch' bash '$GitRoot/deploy/vps-link-git.sh'"
   Invoke-RemoteBash $link
 }
 
@@ -127,59 +125,71 @@ if ($SyncScripts) {
 # ──────────────────────────────────────────────
 Write-Host "=== Deploying commerce app on VPS (git pull + build) ==="
 $appRoot = "$GitRoot/$AppSubdir"
-$remoteApp = @"
+$remoteApp = @'
 set -eu
 unset GIT_SSH_COMMAND
-echo '=== git pull ==='
-cd '$GitRoot'
-git fetch origin '$Branch'
-git checkout '$Branch' 2>/dev/null || git checkout -B '$Branch' 'origin/$Branch'
-git pull --ff-only origin '$Branch'
+echo "=== git pull ==="
+cd "__GITROOT__"
+git fetch origin "__BRANCH__"
+git checkout "__BRANCH__" 2>/dev/null || git checkout -B "__BRANCH__" "origin/__BRANCH__"
+git pull --ff-only origin "__BRANCH__"
 
-echo '=== build + pm2 (npm ci / db:sync-password / db:push / build — 3–8 min) ==='
-GIT_ROOT='$GitRoot' APP_SUBDIR='$AppSubdir' APP_ROOT='$appRoot' BRANCH='$Branch' APP_PORT=$AppPort bash '$appRoot/deploy/vps-deploy-git.sh'
+echo "=== build + pm2 (npm ci / db:sync-password / db:push / build — 3–8 min) ==="
+GIT_ROOT="__GITROOT__" APP_SUBDIR="__APPSUBDIR__" APP_ROOT="__APPROOT__" BRANCH="__BRANCH__" APP_PORT=__APPPORT__ bash "__APPROOT__/deploy/vps-deploy-git.sh"
 
-echo '=== commerce app deployed ==='
-"@
+echo "=== commerce app deployed ==="
+'@
+$remoteApp = $remoteApp -replace '__GITROOT__', $GitRoot `
+                          -replace '__APPSUBDIR__', $AppSubdir `
+                          -replace '__APPROOT__', $appRoot `
+                          -replace '__BRANCH__', $Branch `
+                          -replace '__APPPORT__', $AppPort
 Invoke-RemoteBash $remoteApp -Stream
 
 # ──────────────────────────────────────────────
 # 5. DEPLOY MARKETING LANDING ON VPS
 # ──────────────────────────────────────────────
 Write-Host "=== Deploying marketing landing on VPS ==="
-$remoteLanding = @"
+$remoteLanding = @'
 set -eu
 unset GIT_SSH_COMMAND
 
 # Update landing git checkout (separate repo: exsora)
-if [ ! -e '$LandingGitRoot' ]; then
-  mkdir -p "`$(dirname '$LandingGitRoot')"
-  git clone --branch main --single-branch '$LandingRepoUrl' '$LandingGitRoot'
-elif [ ! -d '$LandingGitRoot/.git' ]; then
-  echo 'Refusing to use $LandingGitRoot: not a git checkout' >&2
+if [ ! -e "__LANDINGGITROOT__" ]; then
+  mkdir -p "$(dirname "__LANDINGGITROOT__")"
+  git clone --branch main --single-branch "__LANDINGREPOURL__" "__LANDINGGITROOT__"
+elif [ ! -d "__LANDINGGITROOT__/.git" ]; then
+  echo "Refusing to use __LANDINGGITROOT__: not a git checkout" >&2
   exit 1
 fi
-cd '$LandingGitRoot'
+cd "__LANDINGGITROOT__"
 git fetch origin main
-git checkout main 2>/dev/null || git checkout -B main 'origin/main'
+git checkout main 2>/dev/null || git checkout -B main "origin/main"
 git pull --ff-only origin main
 
 # Run landing deploy script (uses built landing.html from main repo)
-if [ -f '$GitRoot/$AppSubdir/deploy/vps-deploy-landing.sh' ]; then
-  SKIP_GIT_PULL=1 GIT_ROOT='$LandingGitRoot' APP_SUBDIR='.' BRANCH='main' LANDING_DST='$RemoteLandingDir' \
-    bash '$GitRoot/$AppSubdir/deploy/vps-deploy-landing.sh'
+if [ -f "__GITROOT__/__APPSUBDIR__/deploy/vps-deploy-landing.sh" ]; then
+  SKIP_GIT_PULL=1 GIT_ROOT="__LANDINGGITROOT__" APP_SUBDIR="." BRANCH="main" LANDING_DST="__REMOTELANDINGDIR__" \
+    bash "__GITROOT__/__APPSUBDIR__/deploy/vps-deploy-landing.sh"
 else
-  echo 'Missing vps-deploy-landing.sh' >&2
+  echo "Missing vps-deploy-landing.sh" >&2
   exit 1
 fi
 
 # Apply nginx configs (both app.exsora.ir and exsora.ir)
-if [ -f '$GitRoot/$AppSubdir/deploy/vps-apply-nginx.sh' ]; then
-  APP_ROOT='$appRoot' APP_PORT=$AppPort bash '$GitRoot/$AppSubdir/deploy/vps-apply-nginx.sh'
+if [ -f "__GITROOT__/__APPSUBDIR__/deploy/vps-apply-nginx.sh" ]; then
+  APP_ROOT="__APPROOT__" APP_PORT=__APPPORT__ bash "__GITROOT__/__APPSUBDIR__/deploy/vps-apply-nginx.sh"
 fi
 
-echo '=== marketing landing deployed ==='
-"@
+echo "=== marketing landing deployed ==="
+'@
+$remoteLanding = $remoteLanding -replace '__GITROOT__', $GitRoot `
+                                 -replace '__APPSUBDIR__', $AppSubdir `
+                                 -replace '__APPROOT__', $appRoot `
+                                 -replace '__LANDINGGITROOT__', $LandingGitRoot `
+                                 -replace '__LANDINGREPOURL__', $LandingRepoUrl `
+                                 -replace '__REMOTELANDINGDIR__', $RemoteLandingDir `
+                                 -replace '__APPPORT__', $AppPort
 Invoke-RemoteBash $remoteLanding
 
 Write-Host ""
